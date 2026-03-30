@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foreman - Portfolio</title>
+    <meta name="description" content="A passionate Roblox developer with 7+ years of experience creating smooth gameplay systems and intuitive game mechanics.">
+    <meta name="keywords" content="Roblox, Lua, Developer, Game Development, Foreman">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fira+Code&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a0a;
+            color: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a5c0a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #39FF14;
+        }
+
+        /* Neon Effects */
+        .neon-text {
+            color: #39FF14;
+            text-shadow: 0 0 5px #39FF14, 0 0 10px #39FF14, 0 0 20px #39FF14, 0 0 40px #39FF14;
+        }
+        .neon-text-subtle {
+            color: #39FF14;
+            text-shadow: 0 0 5px #39FF14, 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+        .neon-glow {
+            box-shadow: 0 0 5px rgba(57, 255, 20, 0.5), 0 0 10px rgba(57, 255, 20, 0.3), 0 0 20px rgba(57, 255, 20, 0.2), 0 0 40px rgba(57, 255, 20, 0.1);
+        }
+
+        /* Gradient Background */
+        .gradient-bg {
+            background: linear-gradient(135deg, #0a0a0a 0%, #0f1a0f 50%, #0a0a0a 100%);
+        }
+        .gradient-bg-alt {
+            background: linear-gradient(180deg, #0a0a0a 0%, #0f1a0f 50%, #0a0a0a 100%);
+        }
+
+        /* Grid Pattern */
+        .grid-pattern {
+            background-image: linear-gradient(rgba(57, 255, 20, 0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(57, 255, 20, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        /* Interactive Card */
+        .interactive-card {
+            transition: all 0.3s ease;
+            border: 1px solid rgba(57, 255, 20, 0.1);
+        }
+        .interactive-card:hover {
+            border-color: rgba(57, 255, 20, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(57, 255, 20, 0.1);
+        }
+
+        /* Button Neon */
+        .btn-neon {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-neon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(57, 255, 20, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        .btn-neon:hover::before {
+            left: 100%;
+        }
+        .btn-neon:hover {
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4), 0 0 40px rgba(57, 255, 20, 0.2);
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #0d0d0d;
+            border: 1px solid rgba(57, 255, 20, 0.2);
+            border-radius: 8px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        /* Text Shimmer */
+        .text-shimmer {
+            background: linear-gradient(90deg, #39FF14 0%, #66ff66 25%, #39FF14 50%, #66ff66 75%, #39FF14 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(57, 255, 20, 0.6); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(10px); }
+        }
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes progress-fill {
+            from { width: 0; }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .animate-pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        .animate-bounce {
+            animation: bounce 1.5s ease-in-out infinite;
+        }
+        .animate-rotate {
+            animation: rotate 20s linear infinite;
+        }
+
+        /* Progress Bar Animation */
+        .progress-bar {
+            animation: progress-fill 1.5s ease-out forwards;
+        }
+
+        /* Selection */
+        ::selection {
+            background: rgba(57, 255, 20, 0.3);
+            color: #39FF14;
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        .mobile-menu.open {
+            max-height: 300px;
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .fade-in-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        .fade-in-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Typing cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: #39FF14;
+            margin-left: 2px;
+            vertical-align: middle;
+            animation: blink 0.5s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #39FF14;
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-particle 15s infinite linear;
+        }
+        @keyframes float-particle {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.3; }
+            90% { opacity: 0.3; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#39FF14] to-[#00CC00] flex items-center justify-center neon-glow">
+                        <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <span class="text-xl sm:text-2xl font-bold neon-text-subtle">Foreman</span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center gap-1">
+                    <a href="#home" class="nav-link px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-[#39FF14]" data-section="home">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        <span class="font-medium">Home</span>
+                    </a>
+                    <a href="#about" class="nav-link px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-gray-400 hover:text-white" data-section="about">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        <span class="font-medium">About</span>
+                    </a>
+                    <a href="#skills" class="nav-link px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-gray-400 hover:text-white" data-section="skills">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        <span class="font-medium">Skills</span>
+                    </a>
+                    <a href="#portfolio" class="nav-link px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-gray-400 hover:text-white" data-section="portfolio">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                        <span class="font-medium">Portfolio</span>
+                    </a>
+                    <a href="#contact" class="nav-link px-4 py-2 rounded-lg flex items-center gap-2 transition-all text-gray-400 hover:text-white" data-section="contact">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span class="font-medium">Contact</span>
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg border border-[#39FF14]/30 text-[#39FF14]">
+                    <svg id="menuIcon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    <svg id="closeIcon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="mobile-menu md:hidden">
+                <div class="py-4 space-y-2">
+                    <a href="#home" class="block w-full px-4 py-3 rounded-lg text-[#39FF14] bg-[#39FF14]/10 border border-[#39FF14]/30">Home</a>
+                    <a href="#about" class="block w-full px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">About</a>
+                    <a href="#skills" class="block w-full px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">Skills</a>
+                    <a href="#portfolio" class="block w-full px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">Portfolio</a>
+                    <a href="#contact" class="block w-full px-4 py-3 rounded-lg text-gray-400 hover:bg-white/5">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center gradient-bg grid-pattern overflow-hidden">
+        <!-- Floating Particles -->
+        <div id="particles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+        <!-- Glowing Orb -->
+        <div class="absolute right-1/4 top-1/2 -translate-y-1/2 w-64 h-64 sm:w-96 sm:h-96 rounded-full opacity-20 animate-pulse-glow" style="background: radial-gradient(circle, #39FF14 0%, transparent 70%); filter: blur(40px);"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="text-center lg:text-left">
+                    <div class="mb-4">
+                        <span class="text-[#39FF14] text-lg font-medium">Welcome to my portfolio</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6">
+                        Hi, I'm <span class="text-shimmer">Foreman</span>
+                    </h1>
+
+                    <p id="typingText" class="text-gray-400 text-lg sm:text-xl mb-8 h-16"></p>
+
+                    <!-- Skill Tags -->
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start mb-8">
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 text-white interactive-card cursor-default">
+                            <svg class="w-4 h-4 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                            <span>Lua Scripting</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 text-white interactive-card cursor-default">
+                            <svg class="w-4 h-4 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <span>Game Development</span>
+                        </div>
+                        <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 text-white interactive-card cursor-default">
+                            <svg class="w-4 h-4 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                            <span>System Design</span>
+                        </div>
+                    </div>
+
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                        <a href="#portfolio" class="btn-neon px-6 py-3 rounded-lg bg-gradient-to-r from-[#39FF14] to-[#00CC00] text-black font-semibold flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                            View My Work
+                        </a>
+                        <a href="#contact" class="px-6 py-3 rounded-lg border-2 border-[#39FF14] text-[#39FF14] font-semibold flex items-center gap-2 hover:bg-[#39FF14]/10 transition-colors">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            Get In Touch
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Code Block -->
+                <div class="hidden lg:block">
+                    <div class="code-block p-6 relative group">
+                        <!-- Window Controls -->
+                        <div class="flex items-center gap-2 mb-4">
+                            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                            <span class="ml-4 text-gray-500 text-sm">Roblox Studio</span>
+                        </div>
+                        
+                        <!-- Code Content -->
+                        <pre class="text-sm sm:text-base overflow-x-auto">
+<code><span style="color: #a78bfa;">local</span> <span style="color: #39FF14;">ForemanService</span> <span style="color: white;">=</span>
+  <span style="color: #fbbf24;">{}</span> <span style="color: #6b7280;">-- Init service</span>
+
+<span style="color: #a78bfa;">function</span> <span style="color: #39FF14;">ForemanService</span><span style="color: white;">:</span><span style="color: #60a5fa;">Start</span><span style="color: white;">()</span>
+  <span style="color: #a78bfa;">print</span><span style="color: white;">(</span><span style="color: #fb923c;">"Initializing systems..."</span><span style="color: white;">)</span>
+  <span style="color: #6b7280;">-- Build amazing games</span>
+  <span style="color: #a78bfa;">return</span> <span style="color: #39FF14;">self</span>
+<span style="color: #a78bfa;">end</span>
+
+<span style="color: #a78bfa;">return</span> <span style="color: #39FF14;">ForemanService</span></code>
+                        </pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+                <a href="#about" class="flex flex-col items-center gap-2 text-gray-500 hover:text-[#39FF14] transition-colors cursor-pointer">
+                    <span class="text-sm">Scroll to explore</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="relative py-20 sm:py-32 gradient-bg-alt">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    <span class="neon-text-subtle">About</span> Me
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent mx-auto"></div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="fade-in-left">
+                    <div class="space-y-6 text-gray-400 text-lg">
+                        <p>
+                            Hey there! I'm <span class="text-[#39FF14] font-semibold">Foreman</span>, a passionate Roblox developer 
+                            with <span class="text-[#39FF14]">7+ years of experience</span> creating smooth gameplay systems and 
+                            intuitive game mechanics.
+                        </p>
+                        <p>
+                            I specialize in <span class="text-[#39FF14]">Lua scripting</span>, building modular systems, 
+                            and crafting engaging player experiences. My goal is to create games that feel 
+                            responsive, polished, and most importantly - fun to play!
+                        </p>
+                        <p>
+                            Whether it's a movement system with precise controls or an incremental game 
+                            framework with satisfying progression, I love tackling technical challenges 
+                            and bringing creative visions to life.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Visual Element -->
+                <div class="fade-in-right">
+                    <div class="relative w-64 h-64 sm:w-80 sm:h-80 mx-auto">
+                        <!-- Rotating Border -->
+                        <div class="absolute inset-0 rounded-full border-2 border-dashed border-[#39FF14]/30 animate-rotate"></div>
+                        
+                        <!-- Inner Content -->
+                        <div class="absolute inset-4 rounded-full bg-gradient-to-br from-[#1a1a1a] to-[#0a0a0a] border border-[#39FF14]/20 flex items-center justify-center">
+                            <div class="text-center animate-float">
+                                <svg class="w-16 h-16 sm:w-20 sm:h-20 text-[#39FF14] mx-auto mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                                <span class="text-[#39FF14] font-mono text-sm">&lt;/&gt;</span>
+                            </div>
+                        </div>
+
+                        <!-- Floating Icons -->
+                        <div class="absolute w-12 h-12 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 flex items-center justify-center animate-float" style="top: 10%; left: 50%; transform: translateX(-50%);">
+                            <svg class="w-5 h-5 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <div class="absolute w-12 h-12 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 flex items-center justify-center animate-float" style="top: 50%; right: 10%; transform: translateY(-50%); animation-delay: 0.3s;">
+                            <svg class="w-5 h-5 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                        </div>
+                        <div class="absolute w-12 h-12 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 flex items-center justify-center animate-float" style="bottom: 10%; left: 50%; transform: translateX(-50%); animation-delay: 0.6s;">
+                            <svg class="w-5 h-5 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <div class="absolute w-12 h-12 rounded-full bg-[#1a1a1a] border border-[#39FF14]/30 flex items-center justify-center animate-float" style="top: 50%; left: 10%; transform: translateY(-50%); animation-delay: 0.9s;">
+                            <svg class="w-5 h-5 text-[#39FF14]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16">
+                <div class="interactive-card p-6 rounded-xl bg-[#111] text-center fade-in">
+                    <svg class="w-8 h-8 text-[#39FF14] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path></svg>
+                    <div class="text-3xl sm:text-4xl font-bold text-[#39FF14] mb-2">N/A</div>
+                    <div class="text-gray-400">Projects Completed</div>
+                </div>
+                <div class="interactive-card p-6 rounded-xl bg-[#111] text-center fade-in" style="animation-delay: 0.1s;">
+                    <svg class="w-8 h-8 text-[#39FF14] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                    <div class="text-3xl sm:text-4xl font-bold text-[#39FF14] mb-2">7+</div>
+                    <div class="text-gray-400">Years Experience</div>
+                </div>
+                <div class="interactive-card p-6 rounded-xl bg-[#111] text-center fade-in" style="animation-delay: 0.2s;">
+                    <svg class="w-8 h-8 text-[#39FF14] mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div class="text-3xl sm:text-4xl font-bold text-[#39FF14] mb-2">24/7</div>
+                    <div class="text-gray-400">Available</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="relative py-20 sm:py-32 gradient-bg grid-pattern">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Technical <span class="neon-text-subtle">Skills</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent mx-auto"></div>
+            </div>
+
+            <!-- Skills Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Lua Scripting -->
+                <div class="interactive-card p-6 rounded-xl bg-[#111] fade-in skill-card" data-skill="95" data-color="#39FF14">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(57, 255, 20, 0.1); border: 1px solid rgba(57, 255, 20, 0.3);">
+                            <svg class="w-6 h-6" style="color: #39FF14;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-white text-lg">Lua Scripting</h3>
+                            <span class="text-sm text-gray-500">95%</span>
+                        </div>
+                    </div>
+                    <div class="relative h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div class="skill-progress absolute top-0 left-0 h-full rounded-full" style="background-color: #39FF14; width: 0%;"></div>
+                        <div class="skill-progress-glow absolute top-0 left-0 h-full rounded-full" style="background-color: #39FF14; width: 0%; filter: blur(4px); opacity: 0.5;"></div>
+                    </div>
+                </div>
+
+                <!-- Game Development -->
+                <div class="interactive-card p-6 rounded-xl bg-[#111] fade-in skill-card" data-skill="90" data-color="#FF6B35" style="animation-delay: 0.1s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(255, 107, 53, 0.1); border: 1px solid rgba(255, 107, 53, 0.3);">
+                            <svg class="w-6 h-6" style="color: #FF6B35;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-white text-lg">Game Development</h3>
+                            <span class="text-sm text-gray-500">90%</span>
+                        </div>
+                    </div>
+                    <div class="relative h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div class="skill-progress absolute top-0 left-0 h-full rounded-full" style="background-color: #FF6B35; width: 0%;"></div>
+                        <div class="skill-progress-glow absolute top-0 left-0 h-full rounded-full" style="background-color: #FF6B35; width: 0%; filter: blur(4px); opacity: 0.5;"></div>
+                    </div>
+                </div>
+
+                <!-- System Design -->
+                <div class="interactive-card p-6 rounded-xl bg-[#111] fade-in skill-card" data-skill="89" data-color="#00D4FF" style="animation-delay: 0.2s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3);">
+                            <svg class="w-6 h-6" style="color: #00D4FF;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-white text-lg">System Design</h3>
+                            <span class="text-sm text-gray-500">89%</span>
+                        </div>
+                    </div>
+                    <div class="relative h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div class="skill-progress absolute top-0 left-0 h-full rounded-full" style="background-color: #00D4FF; width: 0%;"></div>
+                        <div class="skill-progress-glow absolute top-0 left-0 h-full rounded-full" style="background-color: #00D4FF; width: 0%; filter: blur(4px); opacity: 0.5;"></div>
+                    </div>
+                </div>
+
+                <!-- UI Development -->
+                <div class="interactive-card p-6 rounded-xl bg-[#111] fade-in skill-card" data-skill="78" data-color="#FF3366" style="animation-delay: 0.3s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(255, 51, 102, 0.1); border: 1px solid rgba(255, 51, 102, 0.3);">
+                            <svg class="w-6 h-6" style="color: #FF3366;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-white text-lg">UI Development</h3>
+                            <span class="text-sm text-gray-500">78%</span>
+                        </div>
+                    </div>
+                    <div class="relative h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div class="skill-progress absolute top-0 left-0 h-full rounded-full" style="background-color: #FF3366; width: 0%;"></div>
+                        <div class="skill-progress-glow absolute top-0 left-0 h-full rounded-full" style="background-color: #FF3366; width: 0%; filter: blur(4px); opacity: 0.5;"></div>
+                    </div>
+                </div>
+
+                <!-- Module Architecture -->
+                <div class="interactive-card p-6 rounded-xl bg-[#111] fade-in skill-card" data-skill="85" data-color="#FFD700" style="animation-delay: 0.4s;">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.3);">
+                            <svg class="w-6 h-6" style="color: #FFD700;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 class="font-semibold text-white text-lg">Module Architecture</h3>
+                            <span class="text-sm text-gray-500">85%</span>
+                        </div>
+                    </div>
+                    <div class="relative h-2 bg-[#1a1a1a] rounded-full overflow-hidden">
+                        <div class="skill-progress absolute top-0 left-0 h-full rounded-full" style="background-color: #FFD700; width: 0%;"></div>
+                        <div class="skill-progress-glow absolute top-0 left-0 h-full rounded-full" style="background-color: #FFD700; width: 0%; filter: blur(4px); opacity: 0.5;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="relative py-20 sm:py-32 bg-black">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Title -->
+        <div class="text-center mb-8 fade-in">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                My <span class="neon-text-subtle">Portfolio</span>
+            </h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent mx-auto mb-6"></div>
+            <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                A collection of my Roblox scripting projects and game development work
+            </p>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex flex-wrap justify-center gap-3 mb-12 fade-in">
+            <button class="filter-btn px-6 py-2 rounded-full font-medium bg-[#39FF14] text-black" data-filter="All">All</button>
+            <button class="filter-btn px-6 py-2 rounded-full font-medium bg-[#1a1a1a] text-gray-400 hover:text-white border border-[#39FF14]/20" data-filter="Systems">Systems</button>
+            <button class="filter-btn px-6 py-2 rounded-full font-medium bg-[#1a1a1a] text-gray-400 hover:text-white border border-[#39FF14]/20" data-filter="Frameworks">Frameworks</button>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- Project 1: Movement System -->
+            <div class="project-card interactive-card group rounded-xl overflow-hidden bg-[#111] fade-in" data-category="Systems">
+                <div class="relative aspect-video overflow-hidden">
+                    <img src="movement-system.png" alt="Basic Movement System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute top-4 right-4">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/30">Systems</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#39FF14] transition-colors">Basic Movement System</h3>
+                    <p class="text-gray-400 mb-4">A simple and responsive movement system featuring walking, sprinting, rolling, and double jump.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#1a1a1a] text-gray-400 border border-[#39FF14]/10">Scripting</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#1a1a1a] text-gray-400 border border-[#39FF14]/10">System</span>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=9V9rMMcEzmw" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-gradient-to-r from-[#39FF14] to-[#00CC00] text-black font-semibold hover:shadow-[0_0_20px_rgba(57,255,20,0.4)] transition-shadow">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                        Live Demo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 2: Incremental Framework -->
+            <div class="project-card interactive-card group rounded-xl overflow-hidden bg-[#111] fade-in" data-category="Frameworks" style="animation-delay: 0.1s;">
+                <div class="relative aspect-video overflow-hidden">
+                    <img src="incremental-framework.png" alt="Incremental Framework" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute top-4 right-4">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/30">Frameworks</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#39FF14] transition-colors">Incremental Framework</h3>
+                    <p class="text-gray-400 mb-4">A simple incremental game demo showcasing a basic clicker system with upgrades and progression.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#1a1a1a] text-gray-400 border border-[#39FF14]/10">Scripting</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#1a1a1a] text-gray-400 border border-[#39FF14]/10">Framework</span>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=9V9rMMcEzmw" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-gradient-to-r from-[#39FF14] to-[#00CC00] text-black font-semibold hover:shadow-[0_0_20px_rgba(57,255,20,0.4)] transition-shadow">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                        Live Demo
+                    </a>
+                </div>
+            </div>
+
+            <!-- Project 3: Custom Inventory System -->
+            <div class="project-card interactive-card group rounded-xl overflow-hidden bg-[#111] fade-in" data-category="Systems" style="animation-delay: 0.2s;">
+                <div class="relative aspect-video overflow-hidden">
+                    <img src="Thumbnail.png" alt="Simple Custom Inventory System" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+                    <div class="absolute top-4 right-4">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#39FF14]/20 text-[#39FF14] border border-[#39FF14]/30">Systems</span>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-white mb-2 group-hover:text-[#39FF14] transition-colors">Simple Custom Inventory System</h3>
+                    <p class="text-gray-400 mb-4">A simple Custom Inventory System.</p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#1a1a1a] text-gray-400 border border-[#39FF14]/10">Scripting</span>
+                        <span class="px-3 py-1 text-sm rounded-full bg-[#1a1a1a] text-gray-400 border border-[#39FF14]/10">System</span>
+                    </div>
+                    <a href="https://www.youtube.com/watch?v=pmlSCz4HWNQ" target="_blank" class="flex items-center justify-center gap-2 w-full py-3 rounded-lg bg-gradient-to-r from-[#39FF14] to-[#00CC00] text-black font-semibold hover:shadow-[0_0_20px_rgba(57,255,20,0.4)] transition-shadow">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+                        Live Demo
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- More Projects Coming Soon -->
+        <div class="text-center mt-12 fade-in">
+            <p class="text-gray-500 text-lg">More projects coming soon...</p>
+        </div>
+    </div>
+</section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="relative py-20 sm:py-32 gradient-bg-alt">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Title -->
+            <div class="text-center mb-16 fade-in">
+                <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                    Get In <span class="neon-text-subtle">Touch</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-[#39FF14] to-transparent mx-auto mb-6"></div>
+                <p class="text-gray-400 text-lg max-w-2xl mx-auto">
+                    Ready to work together? Let's discuss your next Roblox project!
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Info -->
+                <div class="space-y-4 fade-in-left">
+                    <!-- Email -->
+                    <a href="mailto:theofficialforeman1@gmail.com" target="_blank" class="interactive-card flex items-center gap-4 p-4 rounded-xl bg-[#111] group cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(0, 212, 255, 0.1); border: 1px solid rgba(0, 212, 255, 0.3);">
+                            <svg class="w-6 h-6" style="color: #00D4FF;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-white font-medium">Email</div>
+                            <div class="text-gray-400 text-sm">theofficialforeman1@gmail.com</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-500 group-hover:text-[#39FF14] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+
+                    <!-- YouTube -->
+                    <a href="https://www.youtube.com/@TheOfficialForeman" target="_blank" class="interactive-card flex items-center gap-4 p-4 rounded-xl bg-[#111] group cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(255, 0, 0, 0.1); border: 1px solid rgba(255, 0, 0, 0.3);">
+                            <svg class="w-6 h-6" style="color: #FF0000;" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-white font-medium">YouTube</div>
+                            <div class="text-gray-400 text-sm">@TheOfficialForeman</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-500 group-hover:text-[#39FF14] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/theofficialforeman" target="_blank" class="interactive-card flex items-center gap-4 p-4 rounded-xl bg-[#111] group cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(224, 224, 224, 0.1); border: 1px solid rgba(224, 224, 224, 0.3);">
+                            <svg class="w-6 h-6" style="color: #e0e0e0;" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-white font-medium">GitHub</div>
+                            <div class="text-gray-400 text-sm">theofficialforeman</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-500 group-hover:text-[#39FF14] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+
+                    <!-- Roblox -->
+                    <a href="https://www.roblox.com/users/9261826205/profile" target="_blank" class="interactive-card flex items-center gap-4 p-4 rounded-xl bg-[#111] group cursor-pointer">
+                        <div class="w-12 h-12 rounded-lg flex items-center justify-center" style="background-color: rgba(0, 102, 255, 0.1); border: 1px solid rgba(0, 102, 255, 0.3);">
+                            <svg class="w-6 h-6" style="color: #0066FF;" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div class="flex-1">
+                            <div class="text-white font-medium">Roblox</div>
+                            <div class="text-gray-400 text-sm">Foreman</div>
+                        </div>
+                        <svg class="w-5 h-5 text-gray-500 group-hover:text-[#39FF14] transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </a>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="fade-in-right">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Name</label>
+                                <input type="text" required placeholder="Your name" class="w-full h-10 px-3 py-2 rounded-md border border-[#39FF14]/20 bg-[#1a1a1a] text-white focus:border-[#39FF14] focus:outline-none transition-colors">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-2">Email</label>
+                                <input type="email" required placeholder="your@email.com" class="w-full h-10 px-3 py-2 rounded-md border border-[#39FF14]/20 bg-[#1a1a1a] text-white focus:border-[#39FF14] focus:outline-none transition-colors">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Subject</label>
+                            <input type="text" required placeholder="Project inquiry" class="w-full h-10 px-3 py-2 rounded-md border border-[#39FF14]/20 bg-[#1a1a1a] text-white focus:border-[#39FF14] focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Message</label>
+                            <textarea required placeholder="Tell me about your project..." rows="5" class="w-full px-3 py-2 rounded-md border border-[#39FF14]/20 bg-[#1a1a1a] text-white focus:border-[#39FF14] focus:outline-none transition-colors resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="btn-neon w-full py-3 rounded-lg bg-gradient-to-r from-[#39FF14] to-[#00CC00] text-black font-semibold flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative bg-black border-t border-[#39FF14]/20 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-[#39FF14] to-[#00CC00] flex items-center justify-center">
+                            <svg class="w-5 h-5 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <span class="text-xl font-bold neon-text-subtle">Foreman</span>
+                    </div>
+                    <p class="text-gray-400">
+                        Roblox Developer & Lua Scripter creating amazing gaming experiences.
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-[#39FF14] transition-colors">Home</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-[#39FF14] transition-colors">About</a></li>
+                        <li><a href="#skills" class="text-gray-400 hover:text-[#39FF14] transition-colors">Skills</a></li>
+                        <li><a href="#portfolio" class="text-gray-400 hover:text-[#39FF14] transition-colors">Portfolio</a></li>
+                        <li><a href="#contact" class="text-gray-400 hover:text-[#39FF14] transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Services -->
+                <div>
+                    <h3 class="font-semibold text-white mb-4">Services</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>Lua Scripting</li>
+                        <li>Game Systems</li>
+                        <li>Module Architecture</li>
+                        <li>UI Development</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="pt-8 border-t border-[#39FF14]/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <p class="text-gray-500 text-sm text-center sm:text-left">
+                    &copy; 2025 Foreman. Made with <span class="text-[#39FF14]">❤</span> for the Roblox community.
+                </p>
+                <div class="flex items-center gap-4">
+                    <a href="https://github.com/theofficialforeman" target="_blank" class="text-gray-400 hover:text-[#39FF14] transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@TheOfficialForeman" target="_blank" class="text-gray-400 hover:text-red-500 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"></path></svg>
+                    </a>
+                    <a href="mailto:theofficialforeman1@gmail.com" class="text-gray-400 hover:text-[#39FF14] transition-colors">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scroll to Top Button -->
+        <button id="scrollTopBtn" class="fixed bottom-8 right-8 w-12 h-12 rounded-full bg-[#39FF14] text-black flex items-center justify-center shadow-lg z-50 opacity-0 pointer-events-none transition-all" style="box-shadow: 0 0 20px rgba(57, 255, 20, 0.5);">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+        </button>
+    </footer>
+
+    <!-- Floating Contact Button (Mobile) -->
+    <a href="mailto:theofficialforeman1@gmail.com" class="fixed bottom-8 right-8 w-14 h-14 rounded-full bg-gradient-to-br from-[#39FF14] to-[#00CC00] flex items-center justify-center z-40 md:hidden neon-glow">
+        <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+    </a>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const closeIcon = document.getElementById('closeIcon');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('open');
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+        // Close mobile menu on link click
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('open');
+                menuIcon.classList.remove('hidden');
+                closeIcon.classList.add('hidden');
+            });
+        });
+
+        // Header scroll effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('bg-black/95', 'backdrop-blur-md', 'border-b', 'border-[#39FF14]/20');
+            } else {
+                header.classList.remove('bg-black/95', 'backdrop-blur-md', 'border-b', 'border-[#39FF14]/20');
+            }
+        });
+
+        // Active navigation
+        const sections = ['home', 'about', 'skills', 'portfolio', 'contact'];
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            sections.forEach(section => {
+                const element = document.getElementById(section);
+                if (element) {
+                    const rect = element.getBoundingClientRect();
+                    if (rect.top <= 100) {
+                        current = section;
+                    }
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('text-[#39FF14]');
+                link.classList.add('text-gray-400');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('text-[#39FF14]');
+                    link.classList.remove('text-gray-400');
+                }
+            });
+        });
+
+        // Typing animation
+        const typingText = document.getElementById('typingText');
+        const fullText = "A Roblox Developer specializing in gameplay systems and scripting";
+        let charIndex = 0;
+
+        function typeText() {
+            if (charIndex < fullText.length) {
+                typingText.innerHTML = fullText.substring(0, charIndex + 1) + '<span class="typing-cursor"></span>';
+                charIndex++;
+                setTimeout(typeText, 50);
+            } else {
+                typingText.innerHTML = fullText + '<span class="typing-cursor"></span>';
+            }
+        }
+        setTimeout(typeText, 500);
+
+        // Create floating particles
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    
+                    // Animate skill bars
+                    if (entry.target.classList.contains('skill-card')) {
+                        const skillLevel = entry.target.getAttribute('data-skill');
+                        const progressBars = entry.target.querySelectorAll('.skill-progress, .skill-progress-glow');
+                        setTimeout(() => {
+                            progressBars.forEach(bar => {
+                                bar.style.width = skillLevel + '%';
+                            });
+                        }, 200);
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Portfolio filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+                
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-[#39FF14]', 'text-black');
+                    b.classList.add('bg-[#1a1a1a]', 'text-gray-400');
+                });
+                btn.classList.add('bg-[#39FF14]', 'text-black');
+                btn.classList.remove('bg-[#1a1a1a]', 'text-gray-400');
+
+                projectCards.forEach(card => {
+                    if (filter === 'All' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Scroll to top button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.style.opacity = '1';
+                scrollTopBtn.style.pointerEvents = 'auto';
+            } else {
+                scrollTopBtn.style.opacity = '0';
+                scrollTopBtn.style.pointerEvents = 'none';
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Contact form
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Message sent! (Demo mode)');
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
